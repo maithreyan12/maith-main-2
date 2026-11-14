@@ -543,7 +543,9 @@
   position: relative;
   flex: none;
   width: var(--pw);
-  aspect-ratio: 9 / 19.4;
+  /* outer shape chosen so the inner screen is ≈ 9 : 19.5, a real phone's,
+     so app screenshots fill it without trimming their sides */
+  aspect-ratio: 9 / 18.6;
   padding: calc(var(--pw) * 0.03);
   border-radius: calc(var(--pw) * 0.17);
   /* black bezel inside a titanium band */
@@ -1189,9 +1191,10 @@
   .stageNav { right: 50%; bottom: 0.85rem; transform: translateX(50%); }
   .navBtn { width: 40px; height: 40px; }
 
-  .phone { --pw: min(46vw, 200px); }
-  .fan3 .slot_left { transform: translateX(-54%) rotate(-8deg) scale(0.8); }
-  .fan3 .slot_right { transform: translateX(54%) rotate(8deg) scale(0.8); }
+  /* Sized so the whole fan (front phone + both side phones) sits inside the panel. */
+  .phone { --pw: min(38vw, 168px); }
+  .fan3 .slot_left { transform: translateX(-50%) rotate(-7deg) scale(0.8); }
+  .fan3 .slot_right { transform: translateX(50%) rotate(7deg) scale(0.8); }
   .fan2 .phone { --pw: min(42vw, 180px); }
   .fan1 .phone { --pw: min(58vw, 236px); }
   .stageNav { padding: 3px; }

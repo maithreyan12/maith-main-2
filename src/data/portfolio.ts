@@ -7,7 +7,7 @@ import { SLICED, type SlicedScreen } from "./screenParts";
 export const AUTHOR = {
   name: "Maithreyan D",
   shortName: "Maithreyan",
-  bio: `<strong>Maithreyan D</strong> is a <strong>Software Development Associate</strong>, <strong>Mobile &amp; Full-Stack Developer (Flutter)</strong>, and <strong>Founder of Appziio</strong>, currently pursuing a <strong>B.Tech in Information Technology</strong> at <strong>C. Abdul Hakeem College of Engineering &amp; Technology (CAHCET)</strong>, affiliated with <strong>Anna University</strong>. He specializes in building high-performance mobile apps, scalable web platforms, and production-ready digital products across web, mobile, and cloud environments using <strong>Flutter, Dart, React.js, Next.js, Node.js, TypeScript, Supabase, Firebase, and MongoDB</strong>.
+  bio: `<strong>Maithreyan D</strong> is a <strong>Software Development Associate</strong> and <strong>Mobile &amp; Full-Stack Developer (Flutter)</strong>, currently pursuing a <strong>B.Tech in Information Technology</strong> at <strong>C. Abdul Hakeem College of Engineering &amp; Technology (CAHCET)</strong>, affiliated with <strong>Anna University</strong>. He specializes in building high-performance mobile apps, scalable web platforms, and production-ready digital products across web, mobile, and cloud environments using <strong>Flutter, Dart, React.js, Next.js, Node.js, TypeScript, Supabase, Firebase, and MongoDB</strong>.
 
 He currently serves as a <strong>Software Development Associate at PIAX Life Private Limited</strong>, maintaining and deploying digital products across 3 product surfaces as the sole developer reporting directly to the Founder &amp; CEO. A flagship achievement is architecting and publishing the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Mugundhan Textile E-Commerce App</a></strong> live on the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Google Play Store</a></strong>—delivering an end-to-end commercial experience with real-time inventory, secure authentication, shopping cart, and order tracking. He is also the architect and lead developer of <strong><a href="https://infogram26.maithreyan.in" target="_blank" rel="noopener noreferrer">INFogram'26 (infogram26.maithreyan.in)</a></strong>, the official National Level Technical Symposium portal for CAHCET Dept of IT, and the <strong><a href="https://technexus.maithreyan.in/" target="_blank" rel="noopener noreferrer">Tech Nexus Event Pass &amp; Certificate Automation Platform</a></strong>.
 
@@ -17,7 +17,6 @@ Driven by continuous learning, Maithreyan combines <strong>Mobile Engineering, C
   linkedin: "https://www.linkedin.com/in/maithreyan-d-680261412/",
   github: "https://github.com/maithreyan12",
   instagram: "https://www.instagram.com/maithreyan__12?igsh=MTl1NW1xaHJlaGo5bw==",
-  appziio: "https://www.appziio.com",
   cvAsset: "/assets/Maithreyan-Resume.pdf",
   cvDownloadName: "Maithreyan-Resume.pdf",
   profilePic: "/assets/profile-pic.webp",
@@ -600,8 +599,8 @@ export const CHATBOT_KB = {
     response: `Maithreyan is pursuing a **B.Tech in Information Technology** (2023 – 2027) at C. Abdul Hakeem College of Engineering and Technology (CAHCET), affiliated with Anna University, Vellore, Tamil Nadu.`,
   },
   experience: {
-    triggers: ["experience", "internship", "job", "work", "career", "year", "piax", "appziio", "inamigos"],
-    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Developer** @ PIAX Life Private Limited (08/2026 – Present, part-time with stipend)\nMain developer of 3 live products: the PIAX App, PIAX Console and the PIAX E-Commerce Website, built with Flutter, Python FastAPI, PostgreSQL and Docker. Also built the Emergency Pad Access IoT feature (ESP32 + MQTT).\n\n🏢 **Founder & Lead Engineer** @ Appziio (2024 – Present)\n\n🎓 **Web Development Intern** @ InAmigos Foundation (05/2026 – 06/2026)\nBuilt high-performance responsive web user interfaces using React.js, HTML5, and CSS3.`,
+    triggers: ["experience", "internship", "job", "work", "career", "year", "piax", "inamigos"],
+    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Developer** @ PIAX Life Private Limited (08/2026 – Present, part-time with stipend)\nMain developer of 3 live products: the PIAX App, PIAX Console and the PIAX E-Commerce Website, built with Flutter, Python FastAPI, PostgreSQL and Docker. Also built the Emergency Pad Access IoT feature (ESP32 + MQTT).\n\n🎓 **Web Development Intern** @ InAmigos Foundation (05/2026 – 06/2026)\nBuilt high-performance responsive web user interfaces using React.js, HTML5, and CSS3.`,
   },
   cv: {
     triggers: ["cv", "resume", "download", "pdf"],

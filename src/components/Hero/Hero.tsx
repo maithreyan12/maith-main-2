@@ -43,7 +43,6 @@ const TITLES = [
   "Play Store App Publisher",
   "React & Next.js Developer",
   "Backend & Cloud Engineer",
-  "Founder @ Appziio",
 ];
 
 const SPARKLE_COLORS = ["#22d3ee", "#818cf8", "#34d399", "#f8fafc", "#cbd5e1"];

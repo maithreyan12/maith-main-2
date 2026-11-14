@@ -1,13 +1,12 @@
 # Maithreyan D — Software Development Associate | Mobile & Full-Stack Developer
 
-> Official Portfolio & Developer Profile for Maithreyan D (Software Development Associate at PIAX Life Private Limited, Founder of Appziio & Google Play Store App Publisher).
+> Official Portfolio & Developer Profile for Maithreyan D (Software Development Associate at PIAX Life Private Limited & Google Play Store App Publisher).
 
 ## Personal Information
 - **Full Name**: Maithreyan D
 - **Preferred Name**: Maithreyan
 - **Profession**: Software Development Associate | Mobile & Full-Stack Developer (Flutter Specialist)
 - **Current Role**: Software Development Associate @ PIAX Life Private Limited (08/2026 – Present)
-- **Founder**: Appziio (Digital software development company)
 - **Education**: Bachelor of Technology (B.Tech) in Information Technology, C. Abdul Hakeem College of Engineering & Technology (CAHCET), affiliated with Anna University (2023 – 2027)
 - **Location**: Vellore, Tamil Nadu, India
 - **Primary Domain**: https://maithreyan.in/
@@ -18,7 +17,6 @@
 - Lead developer and architect for **INFogram'26** (infogram26.maithreyan.in) — National Level Technical Symposium portal with QR code passes and Razorpay payment gateway.
 - Built the **Tech Nexus Event Pass & Certificate Automation Platform** (technexus.maithreyan.in) with Excel bulk processing and automated email distribution.
 - Certified by **AWS Training & Certification** in *Fundamentals of Machine Learning and Artificial Intelligence* (Sept 2026).
-- Founder and lead engineer at **Appziio** (appziio.com), delivering full-stack web and mobile apps for businesses.
 
 ## Contact & Official Links
 - **Website**: https://maithreyan.in/
@@ -27,7 +25,6 @@
 - **LinkedIn**: https://www.linkedin.com/in/maithreyan-d-680261412/
 - **GitHub**: https://github.com/maithreyan12
 - **Instagram**: https://www.instagram.com/maithreyan__12
-- **Appziio**: https://www.appziio.com
 - **Google Play Store App**: https://play.google.com/store/apps/details?id=com.mukundhantextile.app
 - **INFogram'26**: https://infogram26.maithreyan.in
 - **Tech Nexus Platform**: https://technexus.maithreyan.in/

@@ -1,32 +1,14 @@
 import { AUTHOR } from "../../data/portfolio";
 import styles from "./Footer.module.css";
 
-const ExternalIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
-  </svg>
-);
-
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        {/* Left Column: Copyright & Startup Branding */}
+        {/* Left Column: Copyright */}
         <div className={styles.brandCol}>
           <p className={styles.copyright}>
             © {new Date().getFullYear()} <strong>{AUTHOR.name}</strong>. All rights reserved.
-          </p>
-          <p className={styles.startupTag}>
-            Founder & CEO @{" "}
-            <a
-              href={AUTHOR.appziio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.startupLink}
-              title="Visit Appziio official website"
-            >
-              Appziio <ExternalIcon />
-            </a>
           </p>
         </div>
 

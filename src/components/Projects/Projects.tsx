@@ -1,7 +1,7 @@
-import { useRef, useState, useEffect, useMemo, useCallback, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, useEffect, useMemo, useCallback, type CSSProperties, type ReactNode } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { PROJECTS, PROJECT_GROUPS, type Project, type ProjectGroup, type Screen } from "../../data/portfolio";
-import { scrollToSection } from "../../hooks/useScrollSpy";
+import { scrollToElement, scrollToSection } from "../../hooks/useScrollSpy";
 import { BlurText, CountUp, trackSpotlight } from "./effects";
 import styles from "./Projects.module.css";
 
@@ -65,8 +65,11 @@ const hostOf = (url: string) => {
 
 /* ── Interactive screens ─────────────────────────────────── */
 
-const partsOf = (s: Screen) => (Array.isArray(s) ? s : [s]);
-const keyOf = (s: Screen) => partsOf(s).join("|");
+const firstPart = (s: Screen) => (typeof s === "string" ? s : s.parts[0]);
+const keyOf = firstPart;
+
+/** True once the Projects section is near the viewport; nothing downloads before that. */
+const NearContext = createContext(false);
 
 /** A device screen you can tap: shows a ripple where you touched, then calls onTap. */
 function TapArea({ onTap, label, className, children }: { onTap: () => void; label: string; className?: string; children: ReactNode }) {
@@ -98,57 +101,75 @@ function TapArea({ onTap, label, className, children }: { onTap: () => void; lab
 }
 
 /**
- * A real capture inside a device. Full-length pages (one image, or several
- * segments stacked top to bottom) scroll one screen per `page`, with a thin
- * scrollbar like a real device; captures shorter than the screen fill it.
+ * A real capture inside a device.
+ * - A single image fills the screen.
+ * - A full-length page comes as screen-sized slices whose sizes are known up front.
+ *   It scrolls one screen per `page`, with a thin scrollbar like a real device, and
+ *   only the slices on or next to the screen are downloaded and decoded, so a long
+ *   page never costs more than a couple of small images.
  */
 function ScreenImage({ src, alt, page, onPages, className }: { src: Screen; alt: string; page: number; onPages?: (n: number) => void; className?: string }) {
-  const parts = partsOf(src);
+  const near = useContext(NearContext);
   const boxRef = useRef<HTMLDivElement>(null);
-  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const [ratio, setRatio] = useState(1); // content height measured in screen heights
-
-  const measure = useCallback(() => {
-    const box = boxRef.current;
-    if (!box || !box.clientHeight) return;
-    let total = 0;
-    for (const img of imgRefs.current) {
-      if (!img || !img.naturalWidth) return;
-      total += img.naturalHeight / img.naturalWidth;
-    }
-    setRatio(total * (box.clientWidth / box.clientHeight));
-  }, []);
+  const [aspect, setAspect] = useState(0); // box width / height
 
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(() => {
+      if (box.clientHeight) setAspect(box.clientWidth / box.clientHeight);
+    });
     ro.observe(box);
     return () => ro.disconnect();
-  }, [measure]);
+  }, []);
 
-  const tall = ratio > 1.05;
+  const sliced = typeof src === "string" ? null : src;
+  // Content height in screen heights.
+  const ratio = sliced && aspect ? sliced.ratios.reduce((a, r) => a + r, 0) * aspect : 1;
+  const tall = !!sliced && ratio > 1.05;
   const pages = tall ? Math.ceil(ratio - 0.05) : 1;
   useEffect(() => { onPages?.(pages); }, [pages, onPages]);
-  const offset = tall ? Math.min(page, ratio - 1) : 0; // in screen heights
+  const offset = tall ? Math.min(page, ratio - 1) : 0;
+
+  // Slices stay loaded once seen, so scrolling back up never flashes.
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
+  const starts = useMemo(() => {
+    if (!sliced) return [];
+    let acc = 0;
+    return sliced.ratios.map((r) => { const s0 = acc; acc += r; return s0; });
+  }, [sliced]);
+  useEffect(() => {
+    if (!sliced || !near || !aspect) return;
+    const from = offset - 0.3, to = offset + 1.6; // this screen plus the next one
+    const want = sliced.ratios
+      .map((r, i) => ({ i, a: starts[i] * aspect, b: (starts[i] + r) * aspect }))
+      .filter((x) => x.b > from && x.a < to)
+      .map((x) => x.i);
+    setLoaded((prev) => (want.every((i) => prev.has(i)) ? prev : new Set([...prev, ...want])));
+  }, [sliced, near, aspect, offset, starts]);
+
+  if (!sliced) {
+    return (
+      <div ref={boxRef} className={className}>
+        <div className={styles.fillCol}>
+          {near && <img src={src as string} alt={alt} className={styles.fillImg} draggable={false} decoding="async" />}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={boxRef} className={className}>
       <div
-        className={tall ? styles.scrollCol : styles.fillCol}
+        className={styles.scrollCol}
         style={tall ? { transform: `translateY(${(-offset * 100) / ratio}%)` } : undefined}
       >
-        {parts.map((p, i) => (
-          <img
-            key={p}
-            ref={(el) => { imgRefs.current[i] = el; }}
-            src={p}
-            alt={i === 0 ? alt : ""}
-            onLoad={measure}
-            className={tall ? styles.partImg : styles.fillImg}
-            draggable={false}
-            decoding="async"
-          />
+        {sliced.parts.map((p, i) => (
+          <div key={p} className={styles.slice} style={{ aspectRatio: `1 / ${sliced.ratios[i]}` }}>
+            {loaded.has(i) && (
+              <img src={p} alt={i === 0 ? alt : ""} className={styles.partImg} draggable={false} decoding="async" />
+            )}
+          </div>
         ))}
       </div>
       {tall && (
@@ -384,7 +405,10 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
 export default function Projects() {
   const ref = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  // Start fetching screens a little before the section scrolls into view.
+  const near = useInView(ref, { once: true, margin: "800px 0px" });
   const reduce = useReducedMotion();
   const narrow = useIsNarrow();
 
@@ -415,6 +439,13 @@ export default function Projects() {
   const select = (i: number) => {
     setDir(i > index ? 1 : -1);
     setIndex(i);
+    // On a phone the project list sits below the details card, so the device
+    // panel is off screen: bring it back into view to show the chosen project.
+    const stage = stageRef.current;
+    if (stage) {
+      const r = stage.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) scrollToElement(stage, 84);
+    }
   };
 
   const changeFilter = (f: Filter) => {
@@ -427,11 +458,12 @@ export default function Projects() {
   useEffect(() => {
     const next = list[(index + 1) % list.length];
     // Only the first screen of each device; the rest load as visitors tap through.
-    [next.screens.laptop?.[0], next.screens.phones?.[0]].filter(Boolean).flatMap((x) => partsOf(x as Screen).slice(0, 1)).forEach((src) => {
+    if (!near) return;
+    [next.screens.laptop?.[0], next.screens.phones?.[0]].filter((x): x is Screen => !!x).map(firstPart).forEach((src) => {
       const img = new Image();
       img.src = src;
     });
-  }, [index, list]);
+  }, [index, list, near]);
 
   const shippedCount = PROJECTS.filter((p) => !p.inProgress).length;
   const playCount = PROJECTS.filter((p) => p.playStoreUrl).length;
@@ -444,6 +476,7 @@ export default function Projects() {
   };
 
   return (
+    <NearContext.Provider value={near}>
     <section id="projects" ref={ref} className={styles.projects}>
       {/* ── Header ── */}
       <motion.header
@@ -496,6 +529,7 @@ export default function Projects() {
         transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div
+          ref={stageRef}
           className={styles.stage}
           onPanEnd={(_, info) => {
             if (Math.abs(info.offset.x) > 60 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) go(info.offset.x < 0 ? 1 : -1);
@@ -544,6 +578,28 @@ export default function Projects() {
             </AnimatePresence>
             </div>
           </div>
+
+          {/* Phones: open the project right under the device, no scrolling to the details card. */}
+          {narrow && (project.playStoreUrl || project.liveUrl || project.status) && (
+            <div className={styles.quickActions}>
+              {project.playStoreUrl ? (
+                <a href={project.playStoreUrl} target="_blank" rel="noopener noreferrer" className={styles.quickPrimary}>
+                  <PlayStoreIcon /> Get it on Google Play
+                </a>
+              ) : project.liveUrl ? (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={styles.quickPrimary}>
+                  <ExternalIcon /> Open {hostOf(project.liveUrl)}
+                </a>
+              ) : (
+                <span className={styles.quickStatus}>{project.status}</span>
+              )}
+              {project.playStoreUrl && project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={styles.quickGhost} aria-label={`Open ${hostOf(project.liveUrl)}`}>
+                  <ExternalIcon /> Web
+                </a>
+              )}
+            </div>
+          )}
 
           <div className={styles.stageNav}>
             <button className={styles.navBtn} onClick={() => go(-1)} aria-label="Previous project"><Chevron dir="left" /></button>
@@ -644,7 +700,7 @@ export default function Projects() {
       {/* ── Project rail ── */}
       <div className={styles.rail} role="tablist" aria-label="Projects">
         {list.map((p, i) => {
-          const thumb = partsOf(p.screens.phones?.[0] ?? p.screens.laptop?.[0] ?? p.image)[0];
+          const thumb = firstPart(p.screens.phones?.[0] ?? p.screens.laptop?.[0] ?? p.image);
           const active = p.id === project.id;
           return (
             <button
@@ -674,5 +730,6 @@ export default function Projects() {
         <img src="/assets/arrow.webp" alt="" className={styles.arrowImg} />
       </button>
     </section>
+    </NearContext.Provider>
   );
 }

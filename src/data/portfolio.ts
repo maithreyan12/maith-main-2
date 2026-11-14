@@ -1,3 +1,5 @@
+import { SLICED, type SlicedScreen } from "./screenParts";
+
 // ─────────────────────────────────────────────────────────────
 // Portfolio data — edit here to update all sections at once
 // ─────────────────────────────────────────────────────────────
@@ -7,7 +9,7 @@ export const AUTHOR = {
   shortName: "Maithreyan",
   bio: `<strong>Maithreyan D</strong> is a <strong>Software Development Associate</strong>, <strong>Mobile &amp; Full-Stack Developer (Flutter)</strong>, and <strong>Founder of Appziio</strong>, currently pursuing a <strong>B.Tech in Information Technology</strong> at <strong>C. Abdul Hakeem College of Engineering &amp; Technology (CAHCET)</strong>, affiliated with <strong>Anna University</strong>. He specializes in building high-performance mobile apps, scalable web platforms, and production-ready digital products across web, mobile, and cloud environments using <strong>Flutter, Dart, React.js, Next.js, Node.js, TypeScript, Supabase, Firebase, and MongoDB</strong>.
 
-He currently serves as a <strong>Software Development Associate at PIAX Life Private Limited</strong>, maintaining and deploying digital products across 3 product surfaces as the sole developer reporting directly to the Founder &amp; CEO. A flagship achievement is architecting and publishing the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Mugundhan Textile E-Commerce App</a></strong> live on the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Google Play Store</a></strong>—delivering an end-to-end commercial experience with real-time inventory, secure authentication, shopping cart, and order tracking. He is also the architect and lead developer of <strong><a href="https://infogram26.in" target="_blank" rel="noopener noreferrer">INFogram'26 (infogram26.in)</a></strong>, the official National Level Technical Symposium portal for CAHCET Dept of IT, and the <strong><a href="https://technexus.maithreyan.in/" target="_blank" rel="noopener noreferrer">Tech Nexus Event Pass &amp; Certificate Automation Platform</a></strong>.
+He currently serves as a <strong>Software Development Associate at PIAX Life Private Limited</strong>, maintaining and deploying digital products across 3 product surfaces as the sole developer reporting directly to the Founder &amp; CEO. A flagship achievement is architecting and publishing the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Mugundhan Textile E-Commerce App</a></strong> live on the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Google Play Store</a></strong>—delivering an end-to-end commercial experience with real-time inventory, secure authentication, shopping cart, and order tracking. He is also the architect and lead developer of <strong><a href="https://infogram26.maithreyan.in" target="_blank" rel="noopener noreferrer">INFogram'26 (infogram26.maithreyan.in)</a></strong>, the official National Level Technical Symposium portal for CAHCET Dept of IT, and the <strong><a href="https://technexus.maithreyan.in/" target="_blank" rel="noopener noreferrer">Tech Nexus Event Pass &amp; Certificate Automation Platform</a></strong>.
 
 Driven by continuous learning, Maithreyan combines <strong>Mobile Engineering, Cloud Backends, Artificial Intelligence, and Modern Web Systems</strong> to deliver impactful, production-grade software solutions.`,
   email: "maithreyan2006@gmail.com",
@@ -312,8 +314,8 @@ export const SKILL_ICONS: SkillIcon[] = [
 
 export type ProjectGroup = "piax" | "client" | "community";
 
-/** One screen: a single capture, or a very tall page split into segments stacked top to bottom. */
-export type Screen = string | string[];
+/** One screen: a single capture, or a full-length page cut into screen-sized slices. */
+export type Screen = string | SlicedScreen;
 
 export interface Project {
   id: string;
@@ -375,7 +377,7 @@ export const PROJECTS: Project[] = [
       "Emergency Pad Access: scan a QR code to unlock free pads from IoT vending machines",
     ],
     screens: {
-      phones: ["/assets/projects/piax-app-1.webp", "/assets/projects/piax-app-2.webp", "/assets/projects/piax-app-3.webp", "/assets/projects/piax-app-4.webp", "/assets/projects/piax-app-5.webp"],
+      phones: [SLICED.piaxApp1, SLICED.piaxApp2, SLICED.piaxApp3, SLICED.piaxApp4, SLICED.piaxApp5],
       webPhone: true,
     },
   },
@@ -429,8 +431,8 @@ export const PROJECTS: Project[] = [
       "Responsive on phone, tablet and desktop",
     ],
     screens: {
-      laptop: ["/assets/projects/piax-web-desktop-full.webp"],
-      phones: [["/assets/projects/piax-web-mobile-full-1.webp", "/assets/projects/piax-web-mobile-full-2.webp", "/assets/projects/piax-web-mobile-full-3.webp"]],
+      laptop: [SLICED.piaxWebDesktop],
+      phones: [SLICED.piaxWebMobile],
       webPhone: true,
     },
   },
@@ -495,18 +497,17 @@ export const PROJECTS: Project[] = [
     title: "INFogram'26 Portal",
     image: "/assets/infogram26.webp",
     githubUrl: "",
-    liveUrl: "",
+    liveUrl: "https://infogram26.maithreyan.in/",
     description: "Website for CAHCET Dept of IT's national-level technical symposium (16+ events, about 700 students attending, 400+ from other colleges), with online registration and automatic digital passes.",
     featured: true,
     badge: "NATIONAL SYMPOSIUM",
     category: "Event Platform",
-    tech: ["React.js", "Node.js", "Firebase", "QR Passes"],
+    tech: ["Next.js", "React", "Node.js", "Firebase", "QR Passes"],
     client: "CAHCET · Dept of IT",
     year: "2026",
     role: "Architect & lead developer",
     group: "community",
     accent: "#7c3aed",
-    status: "Event held 22 Aug 2026",
     highlights: [
       "16+ events, about 700 attendees, 400+ from other colleges",
       "Online registration with automatic QR digital passes",
@@ -514,7 +515,9 @@ export const PROJECTS: Project[] = [
       "Light and dark themes, built mobile-first",
     ],
     screens: {
-      laptop: ["/assets/infogram26.webp"],
+      laptop: [SLICED.infogramDesktop],
+      phones: [SLICED.infogramMobile],
+      webPhone: true,
     },
   },
   {
@@ -541,12 +544,12 @@ export const PROJECTS: Project[] = [
     ],
     screens: {
       laptop: [
-        "/assets/projects/technexus-desktop-full.webp",
+        SLICED.technexusDesktop,
         "/assets/projects/technexus-dashboard.webp",
         "/assets/projects/technexus-editor.webp",
         "/assets/projects/technexus-send-certs.webp",
       ],
-      phones: ["/assets/projects/technexus-mobile-full.webp"],
+      phones: [SLICED.technexusMobile],
       webPhone: true,
     },
   },
@@ -590,7 +593,7 @@ export const CHATBOT_KB = {
   },
   projects: {
     triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "piax", "console", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram"],
-    response: `Here are Maithreyan's key projects:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
+    response: `Here are Maithreyan's key projects:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.maithreyan.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
   },
   education: {
     triggers: ["education", "study", "college", "university", "degree", "student", "school", "gpa", "cahcet"],

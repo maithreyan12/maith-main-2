@@ -325,7 +325,9 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
   );
 
   if (view === "laptop" && laptop.length) {
-    const floating = phones.length ? (
+    // The leaning phone mirrors the first laptop screen (the site's landing page),
+    // so it steps aside on later screens instead of covering them.
+    const floating = phones.length && shot === 0 ? (
       <Phone
         src={phones[cur]}
         statusBar={webPhone}

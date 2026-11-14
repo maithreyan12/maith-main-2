@@ -535,12 +535,17 @@ export const PROJECTS: Project[] = [
     accent: "#0ea5b7",
     highlights: [
       "Excel attendee upload with name and email mapping",
-      "Template designer for passes and certificates",
+      "Template editor: upload a certificate design and drag the name into place",
       "Bulk PDF generation and email delivery",
       "Admin dashboard with delivery tracking",
     ],
     screens: {
-      laptop: ["/assets/projects/technexus-desktop-full.webp", "/assets/projects/technexus-dashboard.webp"],
+      laptop: [
+        "/assets/projects/technexus-desktop-full.webp",
+        "/assets/projects/technexus-dashboard.webp",
+        "/assets/projects/technexus-editor.webp",
+        "/assets/projects/technexus-send-certs.webp",
+      ],
       phones: ["/assets/projects/technexus-mobile-full.webp"],
       webPhone: true,
     },

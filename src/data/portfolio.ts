@@ -18,7 +18,7 @@ Driven by continuous learning, Maithreyan combines <strong>Mobile Engineering, C
   github: "https://github.com/maithreyan12",
   instagram: "https://www.instagram.com/maithreyan__12?igsh=MTl1NW1xaHJlaGo5bw==",
   cvAsset: "/assets/Maithreyan-Resume.pdf",
-  cvDownloadName: "Maithreyan-Resume.pdf",
+  cvDownloadName: "Maithreyan_D_Resume.pdf",
   profilePic: "/assets/profile-pic.webp",
   aboutPic: "/assets/about-pic.webp",
 } as const;

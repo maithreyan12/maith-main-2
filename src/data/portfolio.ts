@@ -50,19 +50,22 @@ export interface WorkExperience {
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
     id: "exp-piax",
-    role: "Software Development Associate",
+    role: "Software Developer",
     company: "PIAX Life Private Limited",
-    type: "Full-Time",
+    companyUrl: "https://piax.co.in",
+    type: "Part-Time · Stipend",
     period: "08/2026 – Present",
     location: "Walajapet, Tamil Nadu",
     responsibilities: [
-      "Maintain and extend PIAX digital products across 3 surfaces (web, mobile, and internal platforms) as the sole developer reporting directly to the Founder and CEO.",
-      "Deploy frontend and backend features to production across 3 product surfaces, integrating REST APIs, databases, and third-party services into live customer-facing systems.",
-      "Coordinate with UI/UX, Product, and Operations teams across 4 stages of delivery (design, testing, deployment, and ongoing maintenance) to release software products.",
-      "Diagnose and resolve production issues, measurably improving application performance, functionality, security, and user experience.",
-      "Own assigned projects end to end, delivering within agreed timelines and maintaining technical documentation for all development work.",
+      "Main developer reporting directly to the Founder and CEO, with 229 commits since Sep 2026 across 3 live company products: the PIAX App, PIAX Console and the PIAX E-Commerce Website.",
+      "PIAX App (Flutter, Python FastAPI, PostgreSQL): cycle tracker, product shop with Razorpay checkout, AI health assistants, doctor video calls (WebRTC) and end-to-end encrypted chat.",
+      "PIAX Console (Flutter Web & Android, Docker, nginx): internal admin platform with orders desk, sales analytics charts, inventory, vending-machine monitoring, employee daily standups and role-based access control, with PDF/CSV export.",
+      "PIAX Website: embedded the Flutter shop into piax.co.in through a secure postMessage bridge, and added SEO (Open Graph, JSON-LD schema, sitemap).",
+      "Built the Emergency Pad Access feature end to end: ESP32 firmware in C, MQTT over TLS, a FastAPI backend and a Flutter QR-scan screen that unlocks free pads from IoT vending machines.",
+      "Fixed a checkout bug that could charge customers for only part of their order, by validating the total on the server before creating the Razorpay order.",
+      "Built Google Sign-In, the app-wide dark theme, cycle insight charts and buyer-verified reviews; secured the platform with JWT, bcrypt, HMAC-hashed phone numbers and private Cloudflare R2 storage.",
     ],
-    tech: ["Flutter", "Dart", "React.js", "Node.js", "REST APIs", "Supabase", "Firebase"],
+    tech: ["Flutter", "Dart", "Python FastAPI", "PostgreSQL", "Docker", "nginx", "Cloudflare R2", "ESP32", "MQTT", "WebRTC", "Razorpay"],
   },
   {
     id: "exp-inamigos",
@@ -307,7 +310,13 @@ export const SKILL_ICONS: SkillIcon[] = [
 // PROJECTS
 // ─────────────────────────────────────────────────────────────
 
+export type ProjectGroup = "piax" | "client" | "community";
+
+/** One screen: a single capture, or a very tall page split into segments stacked top to bottom. */
+export type Screen = string | string[];
+
 export interface Project {
+  id: string;
   title: string;
   image: string;
   githubUrl: string;
@@ -318,60 +327,223 @@ export interface Project {
   badge?: string;
   category: string;
   tech: string[];
+  /** Organisation the product was built for */
+  client: string;
+  year: string;
+  role: string;
+  group: ProjectGroup;
+  /** Brand colour used for the showcase glow */
+  accent: string;
+  highlights: string[];
+  /** Real screenshots. Tapping a device moves through them; tall web captures scroll one screen per tap. */
+  screens: { laptop?: Screen[]; phones?: Screen[]; webPhone?: boolean };
+  /** Shown instead of a live link when the product is no longer public */
+  status?: string;
+  /** Still being built: not counted as shipped, shown with a live "in development" badge */
+  inProgress?: boolean;
 }
+
+export const PROJECT_GROUPS: { id: "all" | ProjectGroup; label: string }[] = [
+  { id: "all", label: "All work" },
+  { id: "piax", label: "PIAX Life" },
+  { id: "client", label: "Client apps" },
+  { id: "community", label: "Events & community" },
+];
 
 export const PROJECTS: Project[] = [
   {
+    id: "piax-app",
+    title: "PIAX App",
+    image: "/assets/project-piax-app.webp",
+    githubUrl: "",
+    liveUrl: "https://piax.co.in",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=in.co.piax.app",
+    description: "Menstrual health app for PIAX Life: cycle tracker, product shop with Razorpay checkout, AI health assistants, doctor video calls and end-to-end encrypted chat, in Tamil and English.",
+    featured: true,
+    badge: "LIVE ON PLAY STORE",
+    category: "Mobile App",
+    tech: ["Flutter", "Python FastAPI", "PostgreSQL", "WebRTC", "ESP32 + MQTT", "Razorpay"],
+    client: "PIAX Life Pvt Ltd",
+    year: "2026",
+    role: "Main developer",
+    group: "piax",
+    accent: "#13876c",
+    highlights: [
+      "Period tracker, cycle calendar and insight charts",
+      "Pad shop with Razorpay checkout and server-checked totals",
+      "AI health assistants and doctor video calls over WebRTC",
+      "Emergency Pad Access: scan a QR code to unlock free pads from IoT vending machines",
+    ],
+    screens: {
+      phones: ["/assets/projects/piax-app-1.webp", "/assets/projects/piax-app-2.webp", "/assets/projects/piax-app-3.webp", "/assets/projects/piax-app-4.webp", "/assets/projects/piax-app-5.webp"],
+      webPhone: true,
+    },
+  },
+  {
+    id: "piax-console",
+    title: "PIAX Console",
+    image: "/assets/project-piax-console.webp",
+    githubUrl: "",
+    liveUrl: "",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=in.co.piax.console",
+    description: "The work app PIAX staff use to run the business every day: orders, approvals, stock, vending machines, sales KPIs and team standups, with role-based access.",
+    featured: true,
+    badge: "LIVE ON PLAY STORE",
+    category: "Admin Platform",
+    tech: ["Flutter Web", "Android", "Docker", "nginx", "Google Sign-In"],
+    client: "PIAX Life Pvt Ltd",
+    year: "2026",
+    role: "Main developer",
+    group: "piax",
+    accent: "#0f6f5c",
+    highlights: [
+      "Orders desk with search, filters and a full status pipeline",
+      "Business KPIs and revenue charts by day, month and year",
+      "Stock, approvals and vending-machine monitoring",
+      "Role-based access with PDF and CSV export",
+    ],
+    screens: {
+      phones: ["/assets/projects/piax-console-1.webp", "/assets/projects/piax-console-2.webp", "/assets/projects/piax-console-3.webp", "/assets/projects/piax-console-4.webp", "/assets/projects/piax-console-5.webp", "/assets/projects/piax-console-6.webp"],
+    },
+  },
+  {
+    id: "piax-web",
+    title: "PIAX E-Commerce Website",
+    image: "/assets/project-piax-web.webp",
+    githubUrl: "",
+    liveUrl: "https://piax.co.in",
+    description: "PIAX Life's live store at piax.co.in. The Flutter shop is embedded through a secure postMessage bridge, with full SEO: Open Graph, JSON-LD schema and a sitemap.",
+    featured: true,
+    badge: "LIVE WEBSITE",
+    category: "Web Platform",
+    tech: ["Flutter Web", "Razorpay", "SEO", "JSON-LD", "Cloudflare R2"],
+    client: "PIAX Life Pvt Ltd",
+    year: "2026",
+    role: "Main developer",
+    group: "piax",
+    accent: "#0f8a6b",
+    highlights: [
+      "Flutter shop embedded through a secure postMessage bridge",
+      "Open Graph, JSON-LD schema and sitemap for search",
+      "Find My Pad size guide with home delivery",
+      "Responsive on phone, tablet and desktop",
+    ],
+    screens: {
+      laptop: ["/assets/projects/piax-web-desktop-full.webp"],
+      phones: [["/assets/projects/piax-web-mobile-full-1.webp", "/assets/projects/piax-web-mobile-full-2.webp", "/assets/projects/piax-web-mobile-full-3.webp"]],
+      webPhone: true,
+    },
+  },
+  {
+    id: "sellogram",
+    title: "Sellogram",
+    image: "/assets/projects/sellogram-1.webp",
+    githubUrl: "",
+    liveUrl: "",
+    description: "A social property marketplace: scroll homes from verified agents, watch video tours, chat or call agents and book site visits, all from one feed. In active development, with a Play Store launch coming.",
+    featured: true,
+    badge: "IN DEVELOPMENT",
+    category: "Real Estate App",
+    tech: ["Flutter", "Dart", "FastAPI", "WebSockets", "LiveKit", "go_router"],
+    client: "Sellogram",
+    year: "2026",
+    role: "Sole developer",
+    group: "client",
+    accent: "#b7792f",
+    inProgress: true,
+    status: "Play Store launch coming soon",
+    highlights: [
+      "Instagram-style feed of listings from verified agents, with stories and Buy, Rent and Plots filters",
+      "Full-screen video property tours",
+      "Book site visits, chat with agents, and audio or video calls (LiveKit)",
+      "Post a property in 4 steps, in English and Tamil",
+    ],
+    screens: {
+      phones: ["/assets/projects/sellogram-1.webp", "/assets/projects/sellogram-2.webp", "/assets/projects/sellogram-3.webp", "/assets/projects/sellogram-4.webp", "/assets/projects/sellogram-5.webp"],
+    },
+  },
+  {
+    id: "mugundhan",
     title: "Mugundhan Textile App",
     image: "/assets/project-3.webp",
     githubUrl: "https://github.com/maithreyan12",
     liveUrl: "https://mukundhantextile-c2ed0.firebaseapp.com/#/login",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.mukundhantextile.app",
-    description: "Architected and published a full-featured commercial mobile e-commerce application live on the Google Play Store with secure authentication, dynamic catalog browsing, interactive cart, wishlist, and real-time order lifecycle tracking.",
+    description: "Shopping app for a textile and readymade store: sarees, dress materials, kids wear and school uniforms, with secure login, cart, wishlist and live order tracking.",
     featured: true,
     badge: "LIVE ON PLAY STORE",
-    category: "Mobile App",
-    tech: ["Flutter", "Dart", "Firebase", "Supabase", "Play Store"],
+    category: "E-Commerce App",
+    tech: ["Flutter", "Dart", "Firebase", "Supabase"],
+    client: "Mugundhan Tex & Readymades",
+    year: "2026",
+    role: "Sole developer",
+    group: "client",
+    accent: "#2c4fd6",
+    highlights: [
+      "Email, mobile OTP and Google sign-in",
+      "Category browsing, new drops, wishlist and cart",
+      "Real-time order tracking",
+      "Admin dashboard with live inventory sync",
+    ],
+    screens: {
+      laptop: ["/assets/projects/mugundhan-desktop.webp"],
+      phones: ["/assets/projects/mugundhan-1.webp", "/assets/projects/mugundhan-2.webp", "/assets/projects/mugundhan-3.webp", "/assets/projects/mugundhan-4.webp"],
+    },
   },
   {
+    id: "infogram",
     title: "INFogram'26 Portal",
     image: "/assets/infogram26.webp",
-    githubUrl: "https://github.com/maithreyan12/INFOGRAM26-1",
-    liveUrl: "https://infogram26.in",
-    description: "Official National Level Technical Symposium web platform for CAHCET Dept of IT featuring attendee registrations, digital QR ticket passes, Razorpay payment gateway integration, and organizer admin workflows.",
+    githubUrl: "",
+    liveUrl: "",
+    description: "Website for CAHCET Dept of IT's national-level technical symposium (16+ events, about 700 students attending, 400+ from other colleges), with online registration and automatic digital passes.",
     featured: true,
     badge: "NATIONAL SYMPOSIUM",
-    category: "Web Platform",
-    tech: ["React.js", "Node.js", "Razorpay", "Firebase", "QR Tickets"],
+    category: "Event Platform",
+    tech: ["React.js", "Node.js", "Firebase", "QR Passes"],
+    client: "CAHCET · Dept of IT",
+    year: "2026",
+    role: "Architect & lead developer",
+    group: "community",
+    accent: "#7c3aed",
+    status: "Event held 22 Aug 2026",
+    highlights: [
+      "16+ events, about 700 attendees, 400+ from other colleges",
+      "Online registration with automatic QR digital passes",
+      "Live countdown, event schedule and My Ticket page",
+      "Light and dark themes, built mobile-first",
+    ],
+    screens: {
+      laptop: ["/assets/infogram26.webp"],
+    },
   },
   {
-    title: "Tech Nexus Event Pass & Certificate Automation",
+    id: "technexus",
+    title: "Tech Nexus Pass & Certificate Automation",
     image: "/assets/project-technexus.webp",
     githubUrl: "https://github.com/maithreyan12/Tech-Nexus-Community-Project",
     liveUrl: "https://technexus.maithreyan.in/",
-    description: "Community event automation platform that generates and delivers personalized event passes and certificates in bulk with Excel upload mapping, automated email dispatching, and delivery tracking.",
+    description: "Upload one Excel sheet and one template, and Tech Nexus generates personalised event passes and certificates as PDFs and emails them to hundreds of attendees in one run, with delivery tracking.",
     featured: true,
     badge: "COMMUNITY PLATFORM",
     category: "Automation Platform",
     tech: ["React.js", "TypeScript", "Vite", "Tailwind CSS"],
-  },
-  {
-    title: "Sentiment Analysis",
-    image: "/assets/project-1.webp",
-    githubUrl: "https://github.com/maithreyan12/antigravity-sentiment-sphere.git",
-    liveUrl: "https://sentimentanalyse.maithreyan.in/",
-    description: "AI-powered sentiment analysis platform with real-time NLP scoring and visual analysis output, providing instant breakdowns of emotional indicators from input text.",
-    category: "AI Application",
-    tech: ["Python", "NLP", "React.js", "Web App"],
-  },
-  {
-    title: "Veritas.ai — FakeNews Detector",
-    image: "/assets/project-2.webp",
-    githubUrl: "https://github.com/maithreyan12/fakenewsdetector",
-    liveUrl: "https://fakenewsdetector.maithreyan.in/",
-    description: "AI-based news authenticity detection engine evaluating headline claims and textual patterns through machine learning and Python NLP routines.",
-    category: "AI Application",
-    tech: ["Python", "Machine Learning", "React.js"],
+    client: "Tech Nexus Community",
+    year: "2026",
+    role: "Sole developer",
+    group: "community",
+    accent: "#0ea5b7",
+    highlights: [
+      "Excel attendee upload with name and email mapping",
+      "Template designer for passes and certificates",
+      "Bulk PDF generation and email delivery",
+      "Admin dashboard with delivery tracking",
+    ],
+    screens: {
+      laptop: ["/assets/projects/technexus-desktop-full.webp", "/assets/projects/technexus-dashboard.webp"],
+      phones: ["/assets/projects/technexus-mobile-full.webp"],
+      webPhone: true,
+    },
   },
 ];
 
@@ -412,8 +584,8 @@ export const CHATBOT_KB = {
     response: `Maithreyan's technical skills include:\n\n**Mobile & Web:** Flutter, Dart, React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Material UI, Framer Motion\n\n**Backend & Cloud:** Node.js, Express.js, REST APIs, JWT Auth, Firebase (Firestore, Realtime DB), Supabase, Vercel\n\n**Databases & Tools:** MongoDB, PostgreSQL, MySQL, Android Studio, Xcode, VS Code, Git, GitHub, Postman, Figma, Razorpay`,
   },
   projects: {
-    triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram"],
-    response: `Here are Maithreyan's key projects:\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ Play Store: https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n🌐 Web Demo: https://mukundhantextile-c2ed0.firebaseapp.com/#/login\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\n🔍 **Sentiment Analysis** — Live at https://sentimentanalyse.maithreyan.in/\n\n📰 **Veritas.ai FakeNews Detector** — Live at https://fakenewsdetector.maithreyan.in/\n\n💻 **Developer Portfolio** — Live at https://maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
+    triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "piax", "console", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram"],
+    response: `Here are Maithreyan's key projects:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
   },
   education: {
     triggers: ["education", "study", "college", "university", "degree", "student", "school", "gpa", "cahcet"],
@@ -421,7 +593,7 @@ export const CHATBOT_KB = {
   },
   experience: {
     triggers: ["experience", "internship", "job", "work", "career", "year", "piax", "appziio", "inamigos"],
-    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Development Associate** @ PIAX Life Private Limited (08/2026 – Present)\nSole developer managing 3 product surfaces (web, mobile, internal), integrating REST APIs, databases, and third-party services.\n\n🏢 **Founder & Lead Engineer** @ Appziio (2024 – Present)\n\n🎓 **Web Development Intern** @ InAmigos Foundation (05/2026 – 06/2026)\nBuilt high-performance responsive web user interfaces using React.js, HTML5, and CSS3.`,
+    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Developer** @ PIAX Life Private Limited (08/2026 – Present, part-time with stipend)\nMain developer of 3 live products: the PIAX App, PIAX Console and the PIAX E-Commerce Website, built with Flutter, Python FastAPI, PostgreSQL and Docker. Also built the Emergency Pad Access IoT feature (ESP32 + MQTT).\n\n🏢 **Founder & Lead Engineer** @ Appziio (2024 – Present)\n\n🎓 **Web Development Intern** @ InAmigos Foundation (05/2026 – 06/2026)\nBuilt high-performance responsive web user interfaces using React.js, HTML5, and CSS3.`,
   },
   cv: {
     triggers: ["cv", "resume", "download", "pdf"],

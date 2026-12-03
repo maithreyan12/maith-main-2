@@ -1,22 +1,23 @@
-# Maithreyan D — Software Development Associate | Mobile & Full-Stack Developer
+# Maithreyan D — Software Developer | Full-Stack & Mobile Applications
 
-> Official Portfolio & Developer Profile for Maithreyan D (Software Development Associate at PIAX Life Private Limited & Google Play Store App Publisher).
+> Official Portfolio & Developer Profile for Maithreyan D (Software Developer at PIAX Life Private Limited & Google Play Store App Publisher).
 
 ## Personal Information
 - **Full Name**: Maithreyan D
 - **Preferred Name**: Maithreyan
-- **Profession**: Software Development Associate | Mobile & Full-Stack Developer (Flutter Specialist)
-- **Current Role**: Software Development Associate @ PIAX Life Private Limited (08/2026 – Present)
-- **Education**: Bachelor of Technology (B.Tech) in Information Technology, C. Abdul Hakeem College of Engineering & Technology (CAHCET), affiliated with Anna University (2023 – 2027)
+- **Profession**: Software Developer | Full-Stack & Mobile Applications
+- **Current Role**: Software Developer @ PIAX Life Private Limited (Aug 2026 – Present, part-time with stipend)
+- **Education**: B.Tech, Information Technology, C. Abdul Hakeem College of Engineering and Technology (Anna University), Vellore (2023 – 2027 expected) · CGPA 8.05 / 10 (till 6th sem) · No backlogs
 - **Location**: Vellore, Tamil Nadu, India
 - **Primary Domain**: https://maithreyan.in/
 
 ## Key Highlights & Achievements
-- Maintain and extend PIAX digital products across 3 surfaces (web, mobile, and internal platforms) as sole developer reporting directly to Founder and CEO.
-- Published the commercial **Mugundhan Textile E-Commerce Mobile App** live on the **Google Play Store** (`com.mukundhantextile.app`).
-- Lead developer and architect for **INFogram'26** (infogram26.maithreyan.in) — National Level Technical Symposium portal with QR code passes and Razorpay payment gateway.
-- Built the **Tech Nexus Event Pass & Certificate Automation Platform** (technexus.maithreyan.in) with Excel bulk processing and automated email distribution.
-- Certified by **AWS Training & Certification** in *Fundamentals of Machine Learning and Artificial Intelligence* (Sept 2026).
+- Main developer at **PIAX Life Private Limited**, reporting directly to the Founder and CEO across 3 live company products: **PIAX App** (Google Play), **PIAX Console** (Google Play), and **PIAX Website** (piax.co.in).
+- Built **Emergency Pad Access** end to end: ESP32 firmware in C, MQTT over TLS, FastAPI backend, and Flutter QR scan unlocking free pads from IoT vending machines.
+- Shipped **6 live products overall**, including **3 Google Play apps** (PIAX App, PIAX Console, and **Mugundhan Textile E-Commerce App** `com.mukundhantextile.app`).
+- Built **INFogram'26** (infogram26.maithreyan.in) — national-level symposium platform (16+ events, ~700 students, 400+ from other colleges) with online registration and digital passes.
+- Built **Tech Nexus Pass & Certificate Automation** (technexus.maithreyan.in) turning Excel attendee lists into personalised passes and certificates emailed in bulk.
+- Certified by **AWS Training & Certification** in *Fundamentals of Machine Learning and Artificial Intelligence* (Sep 2026), Microsoft & LinkedIn Learning, TCS iON, GUVI & HCL, and InAmigos Foundation.
 
 ## Contact & Official Links
 - **Website**: https://maithreyan.in/
@@ -25,15 +26,20 @@
 - **LinkedIn**: https://www.linkedin.com/in/maithreyan-d-680261412/
 - **GitHub**: https://github.com/maithreyan12
 - **Instagram**: https://www.instagram.com/maithreyan__12
-- **Google Play Store App**: https://play.google.com/store/apps/details?id=com.mukundhantextile.app
+- **PIAX App (Google Play)**: https://play.google.com/store/apps/details?id=in.co.piax.app
+- **PIAX Console (Google Play)**: https://play.google.com/store/apps/details?id=in.co.piax.console
+- **PIAX Website**: https://piax.co.in
+- **Mugundhan Textile App (Google Play)**: https://play.google.com/store/apps/details?id=com.mukundhantextile.app
 - **INFogram'26**: https://infogram26.maithreyan.in
 - **Tech Nexus Platform**: https://technexus.maithreyan.in/
 
 ## Technical Skills
-- **Mobile Development**: Flutter, Dart, Android SDK, iOS Development, State Management, Google Play Store Publishing, Responsive UI
-- **Frontend Development**: React.js, Next.js, Vite, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Material UI, Framer Motion
-- **Backend & Cloud**: Node.js, Express.js, REST API, JWT Authentication, Firebase (Authentication, Firestore, Realtime Database), Supabase, Vercel
-- **Databases**: Firebase Firestore, Firebase Realtime Database, MongoDB, PostgreSQL, MySQL
-- **Tools & Design**: Android Studio, Xcode, VS Code, Git, GitHub, Postman, Figma, Razorpay Integration
+- **Languages**: Java, Python, Dart, JavaScript, TypeScript, SQL, C
+- **Core Concepts**: OOP, Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, SDLC & Agile
+- **Backend**: FastAPI, SQLAlchemy, Node.js, Express.js, REST APIs, WebSockets, JWT
+- **Databases**: PostgreSQL, MySQL, MongoDB, Firestore
+- **Mobile & Web**: Flutter, Android, React.js, Next.js, HTML5, CSS3, Tailwind CSS
+- **Cloud, DevOps & Tools**: Docker, nginx, Cloudflare R2, Firebase, Supabase, Vercel, Git, GitHub, Postman, Figma
+- **IoT & Integrations**: ESP32, MQTT, WebRTC, Razorpay, Google Maps, WhatsApp Business API
 
 

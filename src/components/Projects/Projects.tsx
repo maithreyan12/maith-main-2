@@ -72,27 +72,33 @@ const keyOf = firstPart;
 const NearContext = createContext(false);
 
 /** A device screen you can tap: shows a ripple where you touched, then calls onTap. */
-function TapArea({ onTap, label, className, children }: { onTap: () => void; label: string; className?: string; children: ReactNode }) {
+/**
+ * A device screen. With `onTap` it is a button: a tap shows a ripple and calls it.
+ * Without, it is a plain screen. Either way it is the same element, so turning
+ * tapping on or off never remounts (and resets) the screen inside it.
+ */
+function TapArea({ onTap, label, className, children }: { onTap?: () => void; label: string; className?: string; children: ReactNode }) {
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const on = !!onTap;
   return (
     <div
-      className={`${className ?? ""} ${styles.tapArea}`}
-      role="button"
-      tabIndex={0}
-      aria-label={label}
-      onClick={(e) => {
+      className={`${className ?? ""} ${on ? styles.tapArea : ""}`}
+      role={on ? "button" : undefined}
+      tabIndex={on ? 0 : undefined}
+      aria-label={on ? label : undefined}
+      onClick={on ? (e) => {
         const r = e.currentTarget.getBoundingClientRect();
         const id = performance.now();
         setRipples((a) => [...a, { id, x: e.clientX - r.left, y: e.clientY - r.top }]);
         window.setTimeout(() => setRipples((a) => a.filter((q) => q.id !== id)), 650);
         onTap();
-      }}
-      onKeyDown={(e) => {
+      } : undefined}
+      onKeyDown={on ? (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onTap();
         }
-      }}
+      } : undefined}
     >
       {children}
       {ripples.map((r) => <span key={r.id} className={styles.ripple} style={{ left: r.x, top: r.y }} aria-hidden="true" />)}
@@ -186,23 +192,9 @@ function ScreenImage({ src, alt, page, onPages, className }: { src: Screen; alt:
 /* ── Device frames ───────────────────────────────────────── */
 function Laptop({ shots, title, url, shot, page, onPages, onTap, onShot, children }: {
   shots: Screen[]; title: string; url?: string; shot: number; page: number;
-  onPages: (n: number) => void; onTap: () => void; onShot: (i: number) => void; children?: ReactNode;
+  onPages: (n: number) => void; onTap?: () => void; onShot: (i: number) => void; children?: ReactNode;
 }) {
-  return (
-    <div className={styles.laptop}>
-      {/* lid + base only, so a leaning phone lines up with the base, not the dots below */}
-      <div className={styles.laptopBody}>
-      <div className={styles.lid}>
-        <span className={styles.notch} aria-hidden="true" />
-        <div className={styles.screen}>
-          <div className={styles.browserBar} aria-hidden="true">
-            <span className={styles.lights}><i /><i /><i /></span>
-            <span className={styles.address}>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10V7a5 5 0 00-10 0v3H5v12h14V10h-2zm-8-3a3 3 0 016 0v3H9V7z" /></svg>
-              {url ? hostOf(url) : title}
-            </span>
-          </div>
-          <TapArea className={styles.viewport} onTap={onTap} label={`${title}: tap to scroll or see the next screen`}>
+  const viewportContent = (
             <AnimatePresence initial={false}>
               <motion.div
                 key={keyOf(shots[shot])}
@@ -221,6 +213,23 @@ function Laptop({ shots, title, url, shot, page, onPages, onTap, onShot, childre
                 />
               </motion.div>
             </AnimatePresence>
+  );
+  return (
+    <div className={styles.laptop}>
+      {/* lid + base only, so a leaning phone lines up with the base, not the dots below */}
+      <div className={styles.laptopBody}>
+      <div className={styles.lid}>
+        <span className={styles.notch} aria-hidden="true" />
+        <div className={styles.screen}>
+          <div className={styles.browserBar} aria-hidden="true">
+            <span className={styles.lights}><i /><i /><i /></span>
+            <span className={styles.address}>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10V7a5 5 0 00-10 0v3H5v12h14V10h-2zm-8-3a3 3 0 016 0v3H9V7z" /></svg>
+              {url ? hostOf(url) : title}
+            </span>
+          </div>
+          <TapArea className={styles.viewport} onTap={onTap} label={`${title}: tap to scroll or see the next screen`}>
+            {viewportContent}
           </TapArea>
         </div>
       </div>
@@ -261,11 +270,7 @@ function Phone({ src, alt, statusBar, page = 0, onPages, onTap, className, style
   );
   return (
     <div className={`${styles.phone} ${className ?? ""}`} style={style}>
-      {onTap ? (
-        <TapArea className={styles.phoneScreen} onTap={onTap} label={`${alt}: tap to scroll or see the next screen`}>{inner}</TapArea>
-      ) : (
-        <div className={styles.phoneScreen}>{inner}</div>
-      )}
+      <TapArea className={styles.phoneScreen} onTap={onTap} label={`${alt}: tap to scroll or see the next screen`}>{inner}</TapArea>
     </div>
   );
 }
@@ -338,12 +343,17 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
       ? join(laptop.length > 1 ? `Screen ${shot + 1} / ${laptop.length}` : "", pageText(lpPage, lpPages))
       : join(phones.length > 1 ? `Screen ${cur + 1} / ${phones.length}` : "", pageText(phPage, phPages));
 
-  const hint = (
+  // Only invite a tap where a tap shows something new.
+  const laptopExplorable = laptop.length > 1 || lpPages > 1;
+  const phoneExplorable = phones.length > 1 || phPages > 1;
+  const explorable = view === "laptop" && laptop.length ? laptopExplorable : phoneExplorable;
+
+  const hint = explorable ? (
     <span className={explored ? styles.hintCount : styles.hint} aria-live="polite">
       {!explored && <i className={styles.hintDot} aria-hidden="true" />}
-      {explored ? progress || "Real screen" : "Tap the screen to explore"}
+      {explored ? progress : "Tap the screen to explore"}
     </span>
-  );
+  ) : null;
 
   if (view === "laptop" && laptop.length) {
     // The leaning phone mirrors the first laptop screen (the site's landing page),
@@ -355,7 +365,7 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
         alt={`${project.title}: mobile screen ${cur + 1}`}
         page={phPage}
         onPages={setPhPages}
-        onTap={tapPhone}
+        onTap={phoneExplorable ? tapPhone : undefined}
         className={styles.floatingPhone}
       />
     ) : null;
@@ -370,7 +380,7 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
             shot={shot}
             page={lpPage}
             onPages={setLpPages}
-            onTap={tapLaptop}
+            onTap={laptopExplorable ? tapLaptop : undefined}
             onShot={(i) => { onExplore(); setShot(i); setLpPage(0); }}
           >
             {floating}
@@ -386,7 +396,7 @@ function Stage({ project, view, explored, onExplore }: { project: Project; view:
       <>
         <div className={`${styles.fan} ${styles.fan1}`}>
           <span className={styles.ground} aria-hidden="true" />
-          <Phone src={phones[0]} statusBar={webPhone} alt={`${project.title}: mobile screen`} page={phPage} onPages={setPhPages} onTap={tapPhone} />
+          <Phone src={phones[0]} statusBar={webPhone} alt={`${project.title}: mobile screen`} page={phPage} onPages={setPhPages} onTap={phoneExplorable ? tapPhone : undefined} />
         </div>
         {hint}
       </>

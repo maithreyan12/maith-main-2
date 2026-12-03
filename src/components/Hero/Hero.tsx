@@ -36,13 +36,12 @@ async function downloadCV() {
 }
 
 const TITLES = [
-  "Software Development Associate",
-  "Mobile & Full-Stack Developer",
-  "Flutter App Specialist",
-  "Android & iOS Developer",
-  "Play Store App Publisher",
+  "Software Developer",
+  "Full-Stack & Mobile Developer",
+  "Flutter & FastAPI Developer",
+  "Google Play App Publisher",
   "React & Next.js Developer",
-  "Backend & Cloud Engineer",
+  "Backend, Docker & Cloud Engineer",
 ];
 
 const SPARKLE_COLORS = ["#22d3ee", "#818cf8", "#34d399", "#f8fafc", "#cbd5e1"];

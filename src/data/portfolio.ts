@@ -1,4 +1,5 @@
 import { SLICED, type SlicedScreen } from "./screenParts";
+import resumePdf from "../components/Hero/Maithreyan_D_Resume.pdf";
 
 // ─────────────────────────────────────────────────────────────
 // Portfolio data — edit here to update all sections at once
@@ -7,17 +8,17 @@ import { SLICED, type SlicedScreen } from "./screenParts";
 export const AUTHOR = {
   name: "Maithreyan D",
   shortName: "Maithreyan",
-  bio: `<strong>Maithreyan D</strong> is a <strong>Software Development Associate</strong> and <strong>Mobile &amp; Full-Stack Developer (Flutter)</strong>, currently pursuing a <strong>B.Tech in Information Technology</strong> at <strong>C. Abdul Hakeem College of Engineering &amp; Technology (CAHCET)</strong>, affiliated with <strong>Anna University</strong>. He specializes in building high-performance mobile apps, scalable web platforms, and production-ready digital products across web, mobile, and cloud environments using <strong>Flutter, Dart, React.js, Next.js, Node.js, TypeScript, Supabase, Firebase, and MongoDB</strong>.
+  bio: `<strong>Maithreyan D</strong> is a <strong>Software Developer</strong> specializing in <strong>Full-Stack &amp; Mobile Applications</strong>, currently pursuing a <strong>B.Tech in Information Technology</strong> (2023–2027, <strong>CGPA 8.05 / 10</strong>, no backlogs) at <strong>C. Abdul Hakeem College of Engineering &amp; Technology (CAHCET)</strong>, affiliated with <strong>Anna University</strong>. He builds production mobile apps, web platforms, and cloud backends using <strong>Flutter, Python (FastAPI), PostgreSQL, Docker, React.js, Next.js, TypeScript, Node.js, Firebase, and Supabase</strong>.
 
-He currently serves as a <strong>Software Development Associate at PIAX Life Private Limited</strong>, maintaining and deploying digital products across 3 product surfaces as the sole developer reporting directly to the Founder &amp; CEO. A flagship achievement is architecting and publishing the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Mugundhan Textile E-Commerce App</a></strong> live on the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Google Play Store</a></strong>—delivering an end-to-end commercial experience with real-time inventory, secure authentication, shopping cart, and order tracking. He is also the architect and lead developer of <strong><a href="https://infogram26.maithreyan.in" target="_blank" rel="noopener noreferrer">INFogram'26 (infogram26.maithreyan.in)</a></strong>, the official National Level Technical Symposium portal for CAHCET Dept of IT, and the <strong><a href="https://technexus.maithreyan.in/" target="_blank" rel="noopener noreferrer">Tech Nexus Event Pass &amp; Certificate Automation Platform</a></strong>.
+He works as the <strong>main developer at PIAX Life Private Limited</strong>, reporting directly to the Founder &amp; CEO and building <strong>3 live company products</strong>—the <strong><a href="https://play.google.com/store/apps/details?id=in.co.piax.app" target="_blank" rel="noopener noreferrer">PIAX App</a></strong>, <strong><a href="https://play.google.com/store/apps/details?id=in.co.piax.console" target="_blank" rel="noopener noreferrer">PIAX Console</a></strong>, and <strong><a href="https://piax.co.in" target="_blank" rel="noopener noreferrer">PIAX Website</a></strong>—along with an end-to-end <strong>IoT Emergency Pad Access</strong> feature from <strong>ESP32 firmware in C</strong> and <strong>MQTT over TLS</strong> to the mobile QR-scan flow.
 
-Driven by continuous learning, Maithreyan combines <strong>Mobile Engineering, Cloud Backends, Artificial Intelligence, and Modern Web Systems</strong> to deliver impactful, production-grade software solutions.`,
+Overall, Maithreyan has shipped <strong>6 live products</strong>, including <strong>3 Google Play Store apps</strong> (PIAX App, PIAX Console, and the <strong><a href="https://play.google.com/store/apps/details?id=com.mukundhantextile.app" target="_blank" rel="noopener noreferrer">Mugundhan Textile E-Commerce App</a></strong>), as well as <strong><a href="https://infogram26.maithreyan.in" target="_blank" rel="noopener noreferrer">INFogram'26</a></strong> and the <strong><a href="https://technexus.maithreyan.in/" target="_blank" rel="noopener noreferrer">Tech Nexus Pass &amp; Certificate Automation Platform</a></strong>.`,
   email: "maithreyan2006@gmail.com",
   phone: "+91 93427 06675",
   linkedin: "https://www.linkedin.com/in/maithreyan-d-680261412/",
   github: "https://github.com/maithreyan12",
   instagram: "https://www.instagram.com/maithreyan__12?igsh=MTl1NW1xaHJlaGo5bw==",
-  cvAsset: "/assets/Maithreyan-Resume.pdf",
+  cvAsset: resumePdf,
   cvDownloadName: "Maithreyan_D_Resume.pdf",
   profilePic: "/assets/profile-pic.webp",
   aboutPic: "/assets/about-pic.webp",
@@ -55,7 +56,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     company: "PIAX Life Private Limited",
     companyUrl: "https://piax.co.in",
     type: "Part-Time · Stipend",
-    period: "08/2026 – Present",
+    period: "Aug 2026 – Present",
     location: "Walajapet, Tamil Nadu",
     responsibilities: [
       "Main developer reporting directly to the Founder and CEO, with 229 commits since Sep 2026 across 3 live company products: the PIAX App, PIAX Console and the PIAX E-Commerce Website.",
@@ -66,18 +67,18 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
       "Fixed a checkout bug that could charge customers for only part of their order, by validating the total on the server before creating the Razorpay order.",
       "Built Google Sign-In, the app-wide dark theme, cycle insight charts and buyer-verified reviews; secured the platform with JWT, bcrypt, HMAC-hashed phone numbers and private Cloudflare R2 storage.",
     ],
-    tech: ["Flutter", "Dart", "Python FastAPI", "PostgreSQL", "Docker", "nginx", "Cloudflare R2", "ESP32", "MQTT", "WebRTC", "Razorpay"],
+    tech: ["Flutter", "Dart", "Python FastAPI", "SQLAlchemy", "PostgreSQL", "Docker", "nginx", "Cloudflare R2", "ESP32", "MQTT", "WebRTC", "Razorpay"],
   },
   {
     id: "exp-inamigos",
     role: "Web Development Intern",
     company: "InAmigos Foundation",
     type: "Internship",
-    period: "05/2026 – 06/2026",
+    period: "May 2026 – Jun 2026",
     location: "Remote",
     responsibilities: [
-      "Developed high-performance responsive web user interfaces using React.js, HTML5, and modern CSS3.",
-      "Implemented cross-browser optimizations, component state management patterns, and interactive modal dialog systems.",
+      "Built responsive React.js interfaces with reusable, state-managed components and cross-browser support.",
+      "Implemented component state management patterns, clean UI architecture, and interactive modal dialog systems.",
     ],
     tech: ["React.js", "HTML5", "CSS3", "JavaScript"],
   },
@@ -101,7 +102,7 @@ export const EDUCATION: Education[] = [
     id: "edu-cahcet",
     institution: "C. Abdul Hakeem College of Engineering & Technology",
     location: "Vellore, Tamil Nadu",
-    degree: "Bachelor of Technology (B.Tech) in Information Technology",
+    degree: "B.Tech, Information Technology · CGPA 8.05 / 10 (till 6th sem) · No backlogs",
     affiliation: "Anna University",
     period: "2023 – 2027 (Expected)",
   },
@@ -223,10 +224,16 @@ export const TECHNICAL_EXPERTISE_CARDS: TechCard[] = [
   {
     title: "Backend & Cloud",
     skills: [
+      { name: "FastAPI", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
+      { name: "SQLAlchemy", level: "Intermediate", icon: "/assets/checkmark.png" },
       { name: "Node.js", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
       { name: "Express.js", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
-      { name: "REST API", level: "Advanced", icon: "/assets/checkmark.png" },
-      { name: "JWT Authentication", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "REST APIs", level: "Advanced", icon: "/assets/checkmark.png" },
+      { name: "WebSockets", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "JWT Authentication", level: "Advanced", icon: "/assets/checkmark.png" },
+      { name: "Docker", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+      { name: "nginx", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" },
+      { name: "Cloudflare R2", level: "Intermediate", icon: "/assets/checkmark.png" },
       { name: "Firebase Backend", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
       { name: "Supabase", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
       { name: "Vercel", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" },
@@ -235,46 +242,45 @@ export const TECHNICAL_EXPERTISE_CARDS: TechCard[] = [
   {
     title: "Databases",
     skills: [
-      { name: "Firebase Firestore", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
-      { name: "Firebase Realtime DB", level: "Advanced", icon: "/assets/checkmark.png" },
-      { name: "MongoDB", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
-      { name: "PostgreSQL", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+      { name: "PostgreSQL", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
       { name: "MySQL", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+      { name: "MongoDB", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
+      { name: "Firebase Firestore", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
     ],
   },
   {
     title: "Programming Languages",
     skills: [
+      { name: "Java", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" },
+      { name: "Python", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
       { name: "Dart", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" },
       { name: "JavaScript (ES6+)", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
       { name: "TypeScript", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-      { name: "Java", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" },
-      { name: "Python", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
       { name: "SQL", level: "Intermediate", icon: "/assets/checkmark.png" },
-      { name: "HTML5 & CSS3", level: "Advanced", icon: "/assets/checkmark.png" },
+      { name: "C", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" },
     ],
   },
   {
-    title: "Tools & Design",
+    title: "IoT & Integrations",
     skills: [
-      { name: "VS Code", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
-      { name: "Android Studio", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg" },
-      { name: "Xcode", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xcode/xcode-original.svg" },
+      { name: "ESP32", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "MQTT (TLS)", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "WebRTC", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "Razorpay", level: "Advanced", icon: "/assets/checkmark.png" },
+      { name: "Google Maps", level: "Intermediate", icon: "/assets/checkmark.png" },
+      { name: "WhatsApp Business API", level: "Intermediate", icon: "/assets/checkmark.png" },
+    ],
+  },
+  {
+    title: "Core Concepts & Tools",
+    skills: [
+      { name: "OOP & DSA", icon: "/assets/checkmark.png" },
+      { name: "DBMS & OS", icon: "/assets/checkmark.png" },
+      { name: "Computer Networks", icon: "/assets/checkmark.png" },
+      { name: "SDLC & Agile", icon: "/assets/checkmark.png" },
       { name: "Git & GitHub", level: "Advanced", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
       { name: "Postman", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
       { name: "Figma", level: "Intermediate", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
-      { name: "Razorpay Integration", level: "Advanced", icon: "/assets/checkmark.png" },
-    ],
-  },
-  {
-    title: "Professional Strengths",
-    skills: [
-      { name: "Clear Communication", icon: "/assets/checkmark.png" },
-      { name: "Cross-Functional Collaboration", icon: "/assets/checkmark.png" },
-      { name: "Ownership & Accountability", icon: "/assets/checkmark.png" },
-      { name: "Customer-Focused Problem Solving", icon: "/assets/checkmark.png" },
-      { name: "Adaptability in Fast-Paced Environments", icon: "/assets/checkmark.png" },
-      { name: "Clean Architecture & Best Practices", icon: "/assets/checkmark.png" },
     ],
   },
 ];
@@ -287,21 +293,27 @@ export interface SkillIcon {
 }
 
 export const SKILL_ICONS: SkillIcon[] = [
-  { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", color: "#e34f26" },
-  { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", color: "#1572b6" },
-  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", color: "#f7df1e" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg", color: "#3178c6" },
-  { name: "React JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", color: "#61dafb" },
-  { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", color: "#eeeeee" },
-  { name: "Node JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", color: "#339933" },
-  { name: "Express JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg", color: "#eeeeee" },
-  { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", color: "#47a248" },
   { name: "Flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg", color: "#54c5f8" },
   { name: "Dart", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg", color: "#0175c2" },
+  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776ab" },
+  { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg", color: "#009688" },
+  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg", color: "#4169e1" },
+  { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg", color: "#2496ed" },
+  { name: "nginx", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg", color: "#009639" },
+  { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg", color: "#ed8b00" },
+  { name: "C", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg", color: "#a8b9cc" },
+  { name: "React JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", color: "#61dafb" },
+  { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", color: "#eeeeee" },
+  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg", color: "#3178c6" },
+  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", color: "#f7df1e" },
+  { name: "Node JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", color: "#339933" },
+  { name: "Express JS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg", color: "#eeeeee" },
+  { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg", color: "#4479a1" },
+  { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", color: "#47a248" },
   { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg", color: "#ffca28" },
   { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg", color: "#3ecf8e" },
-  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg", color: "#4169e1" },
-  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776ab" },
+  { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", color: "#e34f26" },
+  { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", color: "#1572b6" },
   { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg", color: "#f05032" },
   { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", color: "#f24e1e" },
   { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg", color: "#007acc" },
@@ -467,7 +479,7 @@ export const PROJECTS: Project[] = [
     id: "mugundhan",
     title: "Mugundhan Textile App",
     image: "/assets/project-3.webp",
-    githubUrl: "https://github.com/maithreyan12",
+    githubUrl: "",
     liveUrl: "https://mukundhantextile-c2ed0.firebaseapp.com/#/login",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.mukundhantextile.app",
     description: "Shopping app for a textile and readymade store: sarees, dress materials, kids wear and school uniforms, with secure login, cart, wishlist and live order tracking.",
@@ -487,7 +499,6 @@ export const PROJECTS: Project[] = [
       "Admin dashboard with live inventory sync",
     ],
     screens: {
-      laptop: ["/assets/projects/mugundhan-desktop.webp"],
       phones: ["/assets/projects/mugundhan-1.webp", "/assets/projects/mugundhan-2.webp", "/assets/projects/mugundhan-3.webp", "/assets/projects/mugundhan-4.webp"],
     },
   },
@@ -559,13 +570,13 @@ export const ABOUT_CARDS = [
     icon: "/assets/experience.webp",
     iconAlt: "Experience icon",
     heading: "Experience",
-    description: "Software Associate\nMobile & Full-Stack",
+    description: "Software Developer\nFull-Stack & Mobile",
   },
   {
     icon: "/assets/education.webp",
     iconAlt: "Education icon",
     heading: "Education",
-    description: "B-TECH\nInformation Technology",
+    description: "B.Tech IT (2023–27)\nCGPA 8.05 · No Backlogs",
   },
 ] as const;
 
@@ -588,19 +599,19 @@ export const CHATBOT_KB = {
   },
   skills: {
     triggers: ["skill", "technology", "tech", "know", "language", "framework", "stack", "use", "familiar"],
-    response: `Maithreyan's technical skills include:\n\n**Mobile & Web:** Flutter, Dart, React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Material UI, Framer Motion\n\n**Backend & Cloud:** Node.js, Express.js, REST APIs, JWT Auth, Firebase (Firestore, Realtime DB), Supabase, Vercel\n\n**Databases & Tools:** MongoDB, PostgreSQL, MySQL, Android Studio, Xcode, VS Code, Git, GitHub, Postman, Figma, Razorpay`,
+    response: `Maithreyan's technical skills include:\n\n**Languages & Core:** Java, Python, Dart, JavaScript, TypeScript, SQL, C · OOP, DSA, DBMS, OS, Computer Networks, SDLC & Agile\n\n**Backend & Databases:** FastAPI, SQLAlchemy, Node.js, Express.js, REST APIs, WebSockets, JWT · PostgreSQL, MySQL, MongoDB, Firestore\n\n**Mobile & Web:** Flutter, Android, React.js, Next.js, HTML5, CSS3, Tailwind CSS\n\n**Cloud, DevOps & IoT:** Docker, nginx, Cloudflare R2, Firebase, Supabase, Vercel, Git, Postman, Figma · ESP32, MQTT, WebRTC, Razorpay, Google Maps, WhatsApp Business API`,
   },
   projects: {
     triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "piax", "console", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram"],
-    response: `Here are Maithreyan's key projects:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.maithreyan.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
+    response: `Here are Maithreyan's 6 live shipped products:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.maithreyan.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
   },
   education: {
-    triggers: ["education", "study", "college", "university", "degree", "student", "school", "gpa", "cahcet"],
-    response: `Maithreyan is pursuing a **B.Tech in Information Technology** (2023 – 2027) at C. Abdul Hakeem College of Engineering and Technology (CAHCET), affiliated with Anna University, Vellore, Tamil Nadu.`,
+    triggers: ["education", "study", "college", "university", "degree", "student", "school", "gpa", "cgpa", "cahcet"],
+    response: `Maithreyan is pursuing a **B.Tech in Information Technology** (2023 – 2027) at C. Abdul Hakeem College of Engineering and Technology (Anna University), Vellore — **CGPA 8.05 / 10 (till 6th sem), no backlogs**.`,
   },
   experience: {
     triggers: ["experience", "internship", "job", "work", "career", "year", "piax", "inamigos"],
-    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Developer** @ PIAX Life Private Limited (08/2026 – Present, part-time with stipend)\nMain developer of 3 live products: the PIAX App, PIAX Console and the PIAX E-Commerce Website, built with Flutter, Python FastAPI, PostgreSQL and Docker. Also built the Emergency Pad Access IoT feature (ESP32 + MQTT).\n\n🎓 **Web Development Intern** @ InAmigos Foundation (05/2026 – 06/2026)\nBuilt high-performance responsive web user interfaces using React.js, HTML5, and CSS3.`,
+    response: `Maithreyan's professional experience includes:\n\n🚀 **Software Developer** @ PIAX Life Private Limited (Aug 2026 – Present, part-time with stipend)\nMain developer of 3 live products: the PIAX App, PIAX Console and the PIAX E-Commerce Website, built with Flutter, Python FastAPI, PostgreSQL and Docker. Also built the Emergency Pad Access IoT feature (ESP32 + MQTT).\n\n🎓 **Web Development Intern** @ InAmigos Foundation (May 2026 – Jun 2026)\nBuilt responsive React.js interfaces with reusable, state-managed components and cross-browser support.`,
   },
   cv: {
     triggers: ["cv", "resume", "download", "pdf"],

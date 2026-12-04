@@ -354,6 +354,8 @@ export interface Project {
   status?: string;
   /** Still being built: not counted as shipped, shown with a live "in development" badge */
   inProgress?: boolean;
+  /** Overrides the device chip's platform label */
+  platform?: string;
 }
 
 export const PROJECT_GROUPS: { id: "all" | ProjectGroup; label: string }[] = [
@@ -473,6 +475,36 @@ export const PROJECTS: Project[] = [
     ],
     screens: {
       phones: ["/assets/projects/sellogram-1.webp", "/assets/projects/sellogram-2.webp", "/assets/projects/sellogram-3.webp", "/assets/projects/sellogram-4.webp", "/assets/projects/sellogram-5.webp"],
+    },
+  },
+  {
+    id: "pg-nest",
+    title: "PG Nest",
+    image: "/assets/projects/pg-nest-1.webp",
+    githubUrl: "",
+    liveUrl: "https://pgnestapp.web.app",
+    description: "A PG and hostel finder for students and working professionals: verified PGs on a live map, Smart Match scores, side-by-side compare and visit booking, plus owner listings and a web admin panel with commission tracking. Android and iOS from one Flutter codebase on Firebase.",
+    featured: true,
+    badge: "BETA",
+    category: "PG Finder App",
+    tech: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "MapLibre", "Flutter Web"],
+    client: "PG Nest",
+    year: "2026",
+    role: "Sole developer",
+    group: "client",
+    accent: "#8e8e96",
+    inProgress: true,
+    platform: "App + web admin · Beta",
+    status: "Android beta · store launch coming soon",
+    highlights: [
+      "Verified PGs near you on a free live map with rent pins (MapLibre + OpenFreeMap)",
+      "Smart Match score, side-by-side compare, reviews and visit booking",
+      "Owners list a PG with photos, rooms, food and a map pin",
+      "Web admin: verification, reports, announcements and a commission dashboard with charts",
+    ],
+    screens: {
+      laptop: ["/assets/projects/pg-nest-admin-1.webp", "/assets/projects/pg-nest-admin-2.webp", "/assets/projects/pg-nest-admin-3.webp"],
+      phones: ["/assets/projects/pg-nest-1.webp", "/assets/projects/pg-nest-2.webp", "/assets/projects/pg-nest-3.webp", "/assets/projects/pg-nest-4.webp", "/assets/projects/pg-nest-5.webp"],
     },
   },
   {
@@ -602,8 +634,8 @@ export const CHATBOT_KB = {
     response: `Maithreyan's technical skills include:\n\n**Languages & Core:** Java, Python, Dart, JavaScript, TypeScript, SQL, C · OOP, DSA, DBMS, OS, Computer Networks, SDLC & Agile\n\n**Backend & Databases:** FastAPI, SQLAlchemy, Node.js, Express.js, REST APIs, WebSockets, JWT · PostgreSQL, MySQL, MongoDB, Firestore\n\n**Mobile & Web:** Flutter, Android, React.js, Next.js, HTML5, CSS3, Tailwind CSS\n\n**Cloud, DevOps & IoT:** Docker, nginx, Cloudflare R2, Firebase, Supabase, Vercel, Git, Postman, Figma · ESP32, MQTT, WebRTC, Razorpay, Google Maps, WhatsApp Business API`,
   },
   projects: {
-    triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "piax", "console", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram"],
-    response: `Here are Maithreyan's 6 live shipped products:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.maithreyan.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nMore on GitHub: https://github.com/maithreyan12`,
+    triggers: ["project", "work", "portfolio", "build", "create", "made", "develop", "app", "playstore", "play store", "piax", "console", "mugundhan", "mukundhan", "textile", "technexus", "tech nexus", "sentiment", "fakenews", "infogram", "pg nest", "pgnest", "hostel"],
+    response: `Here are Maithreyan's 6 live shipped products:\n\n🩷 **PIAX App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.app\n\n🛠️ **PIAX Console** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=in.co.piax.console\n\n🛒 **PIAX E-Commerce Website** — Live at https://piax.co.in\n\n📱 **Mugundhan Textile E-Commerce App** (Live on Google Play Store)\n▶️ https://play.google.com/store/apps/details?id=com.mukundhantextile.app\n\n🏛️ **INFogram'26 Symposium Platform** — Live at https://infogram26.maithreyan.in\n\n🎟️ **Tech Nexus Automation Platform** — Live at https://technexus.maithreyan.in/\n\nIn beta: 🏠 **PG Nest** — PG and hostel finder for Android and iOS, with a web admin panel. https://pgnestapp.web.app\n\nMore on GitHub: https://github.com/maithreyan12`,
   },
   education: {
     triggers: ["education", "study", "college", "university", "degree", "student", "school", "gpa", "cgpa", "cahcet"],

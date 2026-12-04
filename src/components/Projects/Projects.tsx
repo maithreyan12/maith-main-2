@@ -435,11 +435,11 @@ export default function Projects() {
   const hasLaptop = !!project.screens.laptop?.length;
   const hasPhone = !!project.screens.phones?.length;
   const view: View = narrow ? (hasPhone ? "mobile" : "laptop") : hasLaptop ? "laptop" : "mobile";
-  const platform = project.inProgress
+  const platform = project.platform ?? (project.inProgress
     ? "Mobile app · In development"
     : project.playStoreUrl
       ? hasLaptop || project.liveUrl ? "Android app · Web" : "Android app"
-      : "Web platform · Responsive";
+      : "Web platform · Responsive");
 
   const go = useCallback((delta: number) => {
     setDir(delta);

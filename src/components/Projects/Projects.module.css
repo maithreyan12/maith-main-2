@@ -213,6 +213,38 @@
 }
 .platformChip svg { width: 15px; height: 15px; color: var(--accent); }
 
+/* App / Web admin switch for app-first projects */
+.viewSwitch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+.viewSwitch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 30px;
+  padding: 0 0.85rem 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.viewSwitch button:hover { color: var(--text-primary); }
+.viewSwitch button[aria-pressed="true"] { background: var(--btn-fill); color: var(--btn-fill-text); }
+.viewSwitch svg { width: 14px; height: 14px; }
+
 /* Shiny text sweep (React Bits "ShinyText") */
 .shiny {
   background: linear-gradient(110deg, var(--text-tertiary) 35%, var(--text-primary) 50%, var(--text-tertiary) 65%) 0 0 / 250% 100%;

@@ -434,7 +434,11 @@ export default function Projects() {
   // mockup, phones see the phone mockup. Mobile-only apps always show phones.
   const hasLaptop = !!project.screens.laptop?.length;
   const hasPhone = !!project.screens.phones?.length;
-  const view: View = narrow ? (hasPhone ? "mobile" : "laptop") : hasLaptop ? "laptop" : "mobile";
+  // App-first projects open on the phones; a switch shows their web admin on the laptop.
+  const switchable = !!project.screens.appFirst && hasLaptop && hasPhone;
+  const [picked, setPicked] = useState<{ id: string; view: View } | null>(null);
+  const autoView: View = narrow || project.screens.appFirst ? (hasPhone ? "mobile" : "laptop") : hasLaptop ? "laptop" : "mobile";
+  const view: View = switchable && picked?.id === project.id ? picked.view : autoView;
   const platform = project.platform ?? (project.inProgress
     ? "Mobile app · In development"
     : project.playStoreUrl
@@ -550,10 +554,21 @@ export default function Projects() {
             <span className={styles.counter}>
               <b>{pad(list.indexOf(project) + 1)}</b> / {pad(list.length)}
             </span>
-            <span className={styles.platformChip}>
-              {view === "laptop" ? <LaptopIcon /> : <PhoneIcon />}
-              {platform}
-            </span>
+            {switchable ? (
+              <div className={styles.viewSwitch} role="group" aria-label="Choose what to show">
+                <button aria-pressed={view === "mobile"} onClick={() => setPicked({ id: project.id, view: "mobile" })}>
+                  <PhoneIcon /> App
+                </button>
+                <button aria-pressed={view === "laptop"} onClick={() => setPicked({ id: project.id, view: "laptop" })}>
+                  <LaptopIcon /> Web admin
+                </button>
+              </div>
+            ) : (
+              <span className={styles.platformChip}>
+                {view === "laptop" ? <LaptopIcon /> : <PhoneIcon />}
+                {platform}
+              </span>
+            )}
           </div>
 
           <div

@@ -349,7 +349,8 @@ export interface Project {
   accent: string;
   highlights: string[];
   /** Real screenshots. Tapping a device moves through them; tall web captures scroll one screen per tap. */
-  screens: { laptop?: Screen[]; phones?: Screen[]; webPhone?: boolean };
+  /** appFirst: open on the phone screens even on a laptop; an App / Web admin switch shows the laptop screens. */
+  screens: { laptop?: Screen[]; phones?: Screen[]; webPhone?: boolean; appFirst?: boolean };
   /** Shown instead of a live link when the product is no longer public */
   status?: string;
   /** Still being built: not counted as shipped, shown with a live "in development" badge */
@@ -505,6 +506,7 @@ export const PROJECTS: Project[] = [
     screens: {
       laptop: ["/assets/projects/pg-nest-admin-1.webp", "/assets/projects/pg-nest-admin-2.webp", "/assets/projects/pg-nest-admin-3.webp"],
       phones: ["/assets/projects/pg-nest-1.webp", "/assets/projects/pg-nest-2.webp", "/assets/projects/pg-nest-3.webp", "/assets/projects/pg-nest-4.webp", "/assets/projects/pg-nest-5.webp"],
+      appFirst: true,
     },
   },
   {
